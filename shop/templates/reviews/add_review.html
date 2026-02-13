@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Leave a review for {{ product.name }}</h1>
+<p>Status: {% if purchased %}Verified purchase{% else %}Unverified{% endif %}</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}

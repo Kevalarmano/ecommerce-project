@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><title>eCommerce</title></head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/cart/">Cart</a>
+    {% if user.is_authenticated %}
+      <span>Logged in as {{ user.username }} ({{ user.role }})</span>
+      {% if user.role == "VENDOR" %}<a href="/vendor/">Vendor</a>{% endif %}
+      <a href="/logout/">Logout</a>
+    {% else %}
+      <a href="/register/">Register</a>
+      <a href="/login/">Login</a>
+    {% endif %}
+    <a href="/password-reset/">Forgot password</a>
+  </nav>
+
+  {% if messages %}
+    <ul>
+      {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

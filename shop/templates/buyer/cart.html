@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Cart</h1>
+
+<form method="post" action="/cart/update/">
+  {% csrf_token %}
+  <ul>
+    {% for product, qty, line in items %}
+      <li>
+        {{ product.name }} - {{ product.price }} x
+        <input name="qty_{{ product.id }}" value="{{ qty }}" size="3">
+        = {{ line }}
+      </li>
+    {% empty %}
+      <li>Cart is empty</li>
+    {% endfor %}
+  </ul>
+  <p>Total: {{ total }}</p>
+  <button type="submit">Update cart</button>
+</form>
+
+{% if user.is_authenticated and user.role == "BUYER" and items %}
+<form method="post" action="/checkout/">
+  {% csrf_token %}
+  <button type="submit">Checkout</button>
+</form>
+{% elif items %}
+<p>Login as a buyer to checkout.</p>
+{% endif %}
+{% endblock %}
